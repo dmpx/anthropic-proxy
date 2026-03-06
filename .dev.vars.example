@@ -1,0 +1,8 @@
+# 本地开发环境变量示例
+# 复制此文件为 .dev.vars 并填写真实值（此文件不应提交到 Git）
+
+# Anthropic API Key（必填）
+ANTHROPIC_API_KEY=sk-ant-api03-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-xxxxxxxx
+
+# 代理访问控制密钥（可选，留空则不鉴权）
+# PROXY_AUTH_KEY=your-secret-proxy-key

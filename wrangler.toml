@@ -1,0 +1,64 @@
+name = "anthropic-proxy"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# 账户 ID（部署前需填写）
+# account_id = "your-cloudflare-account-id"
+
+# =====================
+# 路由配置（可选）
+# =====================
+# [[routes]]
+# pattern = "api.yourdomain.com/*"
+# zone_name = "yourdomain.com"
+
+# =====================
+# KV 存储（可选，用于缓存）
+# =====================
+# [[kv_namespaces]]
+# binding = "CACHE"
+# id = "your-kv-namespace-id"
+
+# =====================
+# 环境变量（明文，非敏感）
+# =====================
+[vars]
+ANTHROPIC_BASE_URL = "https://api.anthropic.com"
+# 允许访问的来源（逗号分隔），* 表示允许所有来源
+ALLOWED_ORIGINS = "*"
+# 代理路径前缀
+PROXY_PREFIX = "/anthropic"
+# 是否开启请求日志
+ENABLE_LOGGING = "true"
+# 速率限制（每分钟请求数，0 表示不限制）
+RATE_LIMIT = "60"
+
+# =====================
+# Secrets（敏感变量，使用 wrangler secret put 设置）
+# =====================
+# 使用以下命令设置 API Key：
+# wrangler secret put ANTHROPIC_API_KEY
+# 可选的访问控制密钥（客户端请求时需要携带）：
+# wrangler secret put PROXY_AUTH_KEY
+
+# =====================
+# 开发环境
+# =====================
+[env.dev]
+name = "anthropic-proxy-dev"
+vars = { ANTHROPIC_BASE_URL = "https://api.anthropic.com", ALLOWED_ORIGINS = "*", PROXY_PREFIX = "/anthropic", ENABLE_LOGGING = "true", RATE_LIMIT = "0" }
+
+# =====================
+# 预发布环境
+# =====================
+[env.staging]
+name = "anthropic-proxy-staging"
+vars = { ANTHROPIC_BASE_URL = "https://api.anthropic.com", ALLOWED_ORIGINS = "*", PROXY_PREFIX = "/anthropic", ENABLE_LOGGING = "true", RATE_LIMIT = "120" }
+
+# =====================
+# 生产环境
+# =====================
+[env.production]
+name = "anthropic-proxy-production"
+vars = { ANTHROPIC_BASE_URL = "https://api.anthropic.com", ALLOWED_ORIGINS = "*", PROXY_PREFIX = "/anthropic", ENABLE_LOGGING = "false", RATE_LIMIT = "60" }
